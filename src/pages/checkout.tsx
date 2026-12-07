@@ -8,6 +8,19 @@ export function CheckoutPage() {
 
   const total = promoApplied ? 481.5 : 535;
 
+  const applyPromo = () => {
+    const applied = promo.trim().length > 0;
+    // Fires once when the 10% discount is applied to the booking total.
+    if (applied && !promoApplied) {
+      track(TRACK_EVENTS.promoCodeApplied, {
+        discount_percent: 10,
+        subtotal: 535,
+        total: 481.5,
+      });
+    }
+    setPromoApplied(applied);
+  };
+
   const confirmBooking = (event: FormEvent) => {
     event.preventDefault();
     track(TRACK_EVENTS.bookingCompleted, { total, promoApplied });
@@ -57,11 +70,7 @@ export function CheckoutPage() {
             value={promo}
             onChange={(e) => setPromo(e.target.value)}
           />
-          <button
-            id="promo-apply-button"
-            type="button"
-            onClick={() => setPromoApplied(promo.trim().length > 0)}
-          >
+          <button id="promo-apply-button" type="button" onClick={applyPromo}>
             Apply code
           </button>
           {promoApplied && <span className="promo-note">10% off applied.</span>}
