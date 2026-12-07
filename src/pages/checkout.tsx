@@ -58,7 +58,7 @@ export function CheckoutPage() {
             onChange={(e) => setPromo(e.target.value)}
           />
           <button
-            id="promo-apply-button"
+            id="apply-promo-code"
             type="button"
             onClick={() => setPromoApplied(promo.trim().length > 0)}
           >
@@ -66,6 +66,10 @@ export function CheckoutPage() {
           </button>
           {promoApplied && <span className="promo-note">10% off applied.</span>}
         </div>
+
+        <button className="btn" type="button" onClick={() => setPromo("")}>
+          Clear code
+        </button>
 
         <div className="checkout-total">Total: ${total.toFixed(2)}</div>
         <button id="confirm-booking-button" type="submit">
