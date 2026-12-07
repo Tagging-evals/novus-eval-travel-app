@@ -67,7 +67,7 @@ export function CheckoutPage() {
           {promoApplied && <span className="promo-note">10% off applied.</span>}
         </div>
 
-        <button className="btn" type="button" onClick={() => setPromo("")}>
+        <button data-novus-id="global-clear-code" className="btn" type="button" onClick={() => setPromo("")}>
           Clear code
         </button>
 
