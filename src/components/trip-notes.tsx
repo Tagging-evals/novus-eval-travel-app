@@ -10,10 +10,10 @@ export function TripNotes() {
           <li key={index}>{note}</li>
         ))}
       </ul>
-      <button className="btn" type="button" onClick={() => setNotes([...notes, "New note"])}>
+      <button data-novus-id="global-add-note" className="btn" type="button" onClick={() => setNotes([...notes, "New note"])}>
         Add note
       </button>
-      <button className="btn" type="reset" onClick={() => setNotes([])}>
+      <button data-novus-id="global-clear-notes" className="btn" type="reset" onClick={() => setNotes([])}>
         Clear notes
       </button>
     </section>
