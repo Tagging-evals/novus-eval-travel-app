@@ -5,7 +5,7 @@ export function TripNote() {
   return (
     <section className="trip-note">
       <h2>Trip note</h2>
-      <button data-eval-run="mxj7s5p2-55e6" className="btn" onClick={() => setSaved(true)}>
+      <button data-novus-id="global-save-note" data-eval-run="mxj7s5p2-55e6" className="btn" onClick={() => setSaved(true)}>
         Save note
       </button>
       {saved && <span>Saved</span>}
